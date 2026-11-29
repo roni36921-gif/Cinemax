@@ -1,22 +1,213 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090909"><title>CineMax - Movies</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="CineMax - Discover movies and TV shows">
+  <title>CineMax - Movies & Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="./">Cine<span>Max</span></a><a class="admin-link" href="admin.html">Admin</a></header>
-<main class="wrap">
-  <section class="hero"><p class="eyebrow">MOVIE DISCOVERY</p><h1>Find your next<br><span>favorite movie.</span></h1>
-    <input id="search" class="search" placeholder="Search movies..." autocomplete="off">
-  </section>
-  <div class="section-head"><h2 id="sectionTitle">Trending Movies</h2><span id="status" class="muted">Loading…</span></div>
-  <section id="movies" class="movie-grid"></section>
-</main>
-<div id="movieModal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="modal-card"><button id="closeModal" class="close" aria-label="Close">×</button><div id="movieInfo"></div></div>
-</div>
-<footer>Movie information provided by TMDB. CineMax is an independent project.</footer>
-<script type="module" src="app.js"></script>
-</body></html>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="header-left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      <a href="#" class="brand">CINE<span>MAX</span></a>
+      <nav class="desktop-nav">
+        <a href="#" class="nav-link active" data-nav="home">Home</a>
+        <a href="#trendingSection" class="nav-link" data-nav="movies">Movies</a>
+        <a href="#seriesSection" class="nav-link" data-nav="series">TV Series</a>
+        <a href="#watchlistSection" class="nav-link" data-nav="watchlist">My List</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <div class="header-search">
+        <input type="search" id="searchInput" placeholder="Search movies & series..." autocomplete="off">
+        <button id="clearSearch" type="button" aria-label="Clear search">×</button>
+      </div>
+      <button class="icon-btn" id="headerSearchBtn" aria-label="Search">⌕</button>
+      <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile">●</button>
+    </div>
+  </header>
+
+  <!-- SEARCH PANEL -->
+  <div class="search-panel" id="searchPanel">
+    <div class="search-panel-inner">
+      <span>Quick Search</span>
+      <button id="mobileSearchBtn" class="icon-btn" aria-label="Open search">⌕</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="homeContent">
+
+    <!-- HERO SLIDER -->
+    <section class="hero-section">
+      <div id="heroSlider" class="hero-slider">
+        <div class="hero-loading">Loading CineMax...</div>
+      </div>
+
+      <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Previous">‹</button>
+      <button class="hero-arrow hero-next" id="heroNext" aria-label="Next">›</button>
+      <div id="heroDots" class="hero-dots"></div>
+    </section>
+
+    <!-- GENRE FILTERS -->
+    <section class="genre-section">
+      <div class="section-heading">
+        <h2>Explore Genres</h2>
+      </div>
+      <div class="genre-list">
+        <button class="genre-chip active" data-genre="all">All</button>
+        <button class="genre-chip" data-genre="28">Action</button>
+        <button class="genre-chip" data-genre="35">Comedy</button>
+        <button class="genre-chip" data-genre="18">Drama</button>
+        <button class="genre-chip" data-genre="27">Horror</button>
+        <button class="genre-chip" data-genre="10749">Romance</button>
+        <button class="genre-chip" data-genre="878">Sci-Fi</button>
+        <button class="genre-chip" data-genre="53">Thriller</button>
+        <button class="genre-chip" data-genre="16">Animation</button>
+      </div>
+    </section>
+
+    <!-- SEARCH RESULTS -->
+    <section id="searchResultsSection" class="content-section" hidden>
+      <div class="section-heading">
+        <div>
+          <h2 id="searchHeading">Search Results</h2>
+          <p id="searchCount"></p>
+        </div>
+      </div>
+      <div id="searchResults" class="movie-grid"></div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="content-section" id="trendingSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">WHAT'S HOT</span>
+          <h2>Trending Now</h2>
+        </div>
+        <a href="#trendingSection" class="view-all">Explore All</a>
+      </div>
+      <div class="movie-rail" id="trendingRail"></div>
+    </section>
+
+    <!-- POPULAR -->
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">POPULAR PICKS</span>
+          <h2>Popular Movies</h2>
+        </div>
+        <button class="rail-arrow" data-scroll="popularRail">→</button>
+      </div>
+      <div class="movie-rail" id="popularRail"></div>
+    </section>
+
+    <!-- TV SERIES -->
+    <section class="content-section" id="seriesSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BINGE WORTHY</span>
+          <h2>Popular TV Series</h2>
+        </div>
+        <button class="rail-arrow" data-scroll="seriesRail">→</button>
+      </div>
+      <div class="movie-rail" id="seriesRail"></div>
+    </section>
+
+    <!-- TOP RATED -->
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CRITICALLY ACCLAIMED</span>
+          <h2>Top Rated</h2>
+        </div>
+        <button class="rail-arrow" data-scroll="topRatedRail">→</button>
+      </div>
+      <div class="movie-rail" id="topRatedRail"></div>
+    </section>
+
+    <!-- UPCOMING -->
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">COMING SOON</span>
+          <h2>Upcoming Movies</h2>
+        </div>
+        <button class="rail-arrow" data-scroll="upcomingRail">→</button>
+      </div>
+      <div class="movie-rail" id="upcomingRail"></div>
+    </section>
+
+    <!-- CONTINUE WATCHING -->
+    <section class="content-section" id="continueSection" hidden>
+      <div class="section-heading">
+        <h2>Continue Watching</h2>
+      </div>
+      <div class="movie-rail" id="recentRail"></div>
+    </section>
+
+    <!-- WATCHLIST -->
+    <section class="content-section" id="watchlistSection" hidden>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR COLLECTION</span>
+          <h2>My Watchlist</h2>
+        </div>
+      </div>
+      <div class="movie-grid" id="watchlistGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- MOVIE DETAILS MODAL -->
+  <div class="movie-modal" id="movieModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-container">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div id="movieInfo"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav">
+    <a href="#" class="mobile-nav-link active" data-nav="home">
+      <span>⌂</span>
+      <small>Home</small>
+    </a>
+    <a href="#trendingSection" class="mobile-nav-link" data-nav="movies">
+      <span>▣</span>
+      <small>Movies</small>
+    </a>
+    <a href="#seriesSection" class="mobile-nav-link" data-nav="series">
+      <span>▤</span>
+      <small>Series</small>
+    </a>
+    <a href="#watchlistSection" class="mobile-nav-link" data-nav="watchlist">
+      <span>♡</span>
+      <small>My List</small>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <a href="#" class="brand">CINE<span>MAX</span></a>
+    <p>Discover your next favourite movie.</p>
+    <small>© 2026 CineMax. All rights reserved.</small>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
