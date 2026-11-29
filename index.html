@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909"><title>CineMax - Movies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./">Cine<span>Max</span></a><a class="admin-link" href="admin.html">Admin</a></header>
+<main class="wrap">
+  <section class="hero"><p class="eyebrow">MOVIE DISCOVERY</p><h1>Find your next<br><span>favorite movie.</span></h1>
+    <input id="search" class="search" placeholder="Search movies..." autocomplete="off">
+  </section>
+  <div class="section-head"><h2 id="sectionTitle">Trending Movies</h2><span id="status" class="muted">Loading…</span></div>
+  <section id="movies" class="movie-grid"></section>
+</main>
+<div id="movieModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card"><button id="closeModal" class="close" aria-label="Close">×</button><div id="movieInfo"></div></div>
+</div>
+<footer>Movie information provided by TMDB. CineMax is an independent project.</footer>
+<script type="module" src="app.js"></script>
+</body></html>
