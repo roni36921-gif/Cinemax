@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>CineMax - Download Manager</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="topbar"><a class="brand" href="./">Cine<span>Max</span></a><a class="admin-link" href="index.html">User Panel</a></header>
+<main class="wrap admin-wrap"><p class="eyebrow">PRIVATE AREA</p><h1>Download <span>Manager</span></h1>
+<section id="loginBox" class="panel"><h2>Admin Login</h2><p class="muted">Sign in with the authorized Google account.</p><button id="loginBtn" class="primary">Continue with Google</button></section>
+<section id="manager" class="hidden">
+  <div class="panel account-row"><div><b>Signed in as</b><p id="adminEmail" class="muted"></p></div><button id="logoutBtn" class="secondary">Sign out</button></div>
+  <div class="panel"><h2>Add movie download</h2>
+    <label for="movieSearch">Search movie on TMDB</label><input id="movieSearch" class="field" placeholder="Enter movie title">
+    <div id="searchResults" class="search-results"></div>
+    <div id="selectedMovie" class="selected-movie muted">Choose a movie from search results.</div>
+    <label for="downloadUrl">One download URL</label><input id="downloadUrl" class="field" type="url" placeholder="https://example.com/movie-download" required>
+    <div class="actions"><button id="saveBtn" class="primary" disabled>Save Download</button><button id="cancelEdit" class="secondary hidden">Cancel edit</button></div>
+    <p id="message" class="message" aria-live="polite"></p>
+  </div>
+  <div class="panel"><h2>Saved downloads</h2><div class="table-wrap"><table><thead><tr><th>Movie</th><th>Download URL</th><th>Action</th></tr></thead><tbody id="downloadRows"><tr><td colspan="3" class="muted">Loading…</td></tr></tbody></table></div></div>
+</section></main><footer>Only the authorized admin can manage download links.</footer><script type="module" src="admin.js"></script></body></html>
