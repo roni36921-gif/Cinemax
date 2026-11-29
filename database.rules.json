@@ -1,0 +1,9 @@
+
+{
+  "rules": {
+    "downloads": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'ronik5285@gmail.com'"
+    }
+  }
+}
